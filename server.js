@@ -2,7 +2,10 @@
 
 // 1. Initialize Datadog Tracer FIRST
 // This line must come before importing any instrumented modules (like 'express' or 'axios')
-const tracer = require('dd-trace').init();
+const tracer = require('dd-trace').init({
+    env: process.env.NODE_ENV || 'dev',
+    version:process.env.npm_package_version || '1.0.0'
+});
 
 const express = require('express');
 const axios = require('axios');
